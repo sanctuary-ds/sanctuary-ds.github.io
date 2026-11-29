@@ -156,6 +156,10 @@ test.describe('playground', () => {
       return [read(el), expected];
     });
     expect(look).toEqual(tokens);
+    // An undefined token would make both sides fall back alike, so each must exist.
+    for (const token of ['--san-surface-disabled', '--san-border-disabled', '--san-text-disabled']) {
+      expect(await page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), token), token).not.toBe('');
+    }
     await expect(page.getByRole('progressbar', { name: 'Glazing the north transept' })).toHaveAttribute('aria-valuenow', '64');
   });
 
@@ -209,6 +213,23 @@ test.describe('playground', () => {
       expect(shadow, `Lumen ${level}`).toBe(token);
     }
     expect(await page.locator('#light .lumen--cast .tile b').allTextContents()).toEqual(['cast-sm', 'cast-md', 'cast-lg', 'focus-ring']);
+    // The focus ring is an outline, drawn at the width and offset its tokens give.
+    const ring = await page.locator('#light .lumen--cast .tile', { hasText: 'focus-ring' }).evaluate((el) => {
+      const probe = document.createElement('i');
+      probe.style.cssText = 'outline: var(--san-focus-ring-width) solid var(--san-focus-ring-color); outline-offset: var(--san-focus-ring-offset)';
+      el.parentElement!.append(probe);
+      const read = (node: Element) => {
+        const style = getComputedStyle(node);
+        return [style.outlineStyle, style.outlineWidth, style.outlineOffset, style.outlineColor];
+      };
+      const expected = read(probe);
+      probe.remove();
+      return { look: read(el), expected };
+    });
+    expect(ring.look).toEqual(ring.expected);
+    expect(ring.look[0]).toBe('solid');
+    expect(parseFloat(ring.look[1])).toBeGreaterThan(0);
+    expect(parseFloat(ring.look[2])).toBeGreaterThan(0);
   });
 
   test('the foundations read their tokens, and Play runs the motion tracks', async ({ page }) => {
