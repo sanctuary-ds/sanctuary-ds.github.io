@@ -44,6 +44,8 @@ The accent is one pigment's glass under another name: `accent`, `accent-lume`, `
 
 Each flavor's own accent stays off the four status pigments, so a primary action never matches a status out of the box. An accent you set yourself can be one: `data-san-accent="ruby"` makes `accent` the same color as `danger`. Color alone never carries a status; pair it with a label or an icon.
 
+Selected text uses `--san-selection-bg` and `--san-selection-fg`, the accent's container and its text, so a selection follows the accent. A disabled control uses `--san-surface-disabled`, `--san-border-disabled` and `--san-text-disabled` instead of fading the enabled one.
+
 The [accessibility page](/docs/accessibility) computes every guarantee; in short: `text` is safe for text on every stone, `on` on the glass and `on-container` on the container. `lume` carries no text guarantee: it is light, so use it for glows, hover and gradients, never for words.
 
 ## Glazing

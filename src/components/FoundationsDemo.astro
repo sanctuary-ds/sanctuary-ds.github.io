@@ -1,5 +1,5 @@
 ---
-// The systemic layer, as the showcase shows it: type, shape, lead, space and
+// The systemic layer, as the showcase shows it: type, shape, lead, space, size and
 // motion, each sample drawn with the token it names. Play runs the motion
 // tracks one way and back.
 const type = [
@@ -20,7 +20,8 @@ const leads = [
   { width: 'md', color: 'border-strong' },
   { width: 'lg', color: 'border-came' },
 ];
-const spaces = ['1', '2', '3', '4', '6', '8', '12', '16'];
+const spaces = ['0-5', '1', '1-5', '2', '2-5', '3', '4', '6', '8', '12', '16'];
+const sizes = ['control-xs', 'control-sm', 'control-md', 'control-lg', 'icon-xs', 'icon-sm', 'icon-md', 'icon-lg', 'target-min'];
 const motions = [
   ['standard', 'slow'],
   ['enter', 'slow'],
@@ -66,6 +67,20 @@ const motions = [
           <div class="space">
             <code>{step}</code>
             <i style={`width: var(--san-space-${step})`} />
+          </div>
+        ))
+      }
+    </div>
+  </article>
+
+  <article class="panel">
+    <h3 class="panel__title">Size</h3>
+    <div class="sizes">
+      {
+        sizes.map((name) => (
+          <div class="size">
+            <code>{name}</code>
+            <i style={`width: var(--san-size-${name}); height: var(--san-size-${name})`} />
           </div>
         ))
       }
@@ -151,6 +166,10 @@ const motions = [
   .spaces { display: grid; gap: var(--san-space-2); }
   .space { display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: var(--san-space-3); }
   .space i { height: 0.75rem; border-radius: var(--san-radius-xs); background: var(--san-accent); }
+
+  .sizes { display: grid; gap: var(--san-space-2); }
+  .size { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: var(--san-space-3); }
+  .size i { border-radius: var(--san-radius-xs); background: var(--san-accent); }
 
   .play {
     height: var(--san-size-control-sm);

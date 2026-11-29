@@ -40,6 +40,12 @@ body {
   letter-spacing: var(--san-type-body-md-tracking);
 }
 
+/* Selected text takes the accent's container, so it follows the accent. */
+::selection {
+  background: var(--san-selection-bg);
+  color: var(--san-selection-fg);
+}
+
 /* Moving between pages cross-fades the content while the lectern stays put,
    where the browser supports cross-document view transitions; elsewhere pages
    change as before. Visitors who ask for less motion get no transition. */

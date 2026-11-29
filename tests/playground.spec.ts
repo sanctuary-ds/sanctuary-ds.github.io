@@ -140,7 +140,22 @@ test.describe('playground', () => {
     }
     await expect(page.locator('#components .card')).toHaveCount(1);
     await expect(page.locator('#components .dialog')).toHaveCount(1);
-    await expect(page.locator('#components button', { hasText: 'Disabled' })).toBeDisabled();
+    const disabled = page.locator('#components button', { hasText: 'Disabled' });
+    await expect(disabled).toBeDisabled();
+    // A disabled button reads the disabled tokens, not a faded copy of the enabled one.
+    const [look, tokens] = await disabled.evaluate((el) => {
+      const probe = document.createElement('i');
+      probe.style.cssText = 'background-color: var(--san-surface-disabled); border-color: var(--san-border-disabled); color: var(--san-text-disabled)';
+      el.parentElement!.append(probe);
+      const read = (node: Element) => {
+        const style = getComputedStyle(node);
+        return [style.backgroundColor, style.borderTopColor, style.color];
+      };
+      const expected = read(probe);
+      probe.remove();
+      return [read(el), expected];
+    });
+    expect(look).toEqual(tokens);
     await expect(page.getByRole('progressbar', { name: 'Glazing the north transept' })).toHaveAttribute('aria-valuenow', '64');
   });
 
@@ -211,6 +226,20 @@ test.describe('playground', () => {
         return [getComputedStyle(el).width, expected];
       }, step);
       expect(width, `space-${step}`).toBe(token);
+    }
+    const sizes = page.locator('#foundations .size');
+    expect(await sizes.count()).toBe(9);
+    for (const size of await sizes.all()) {
+      const name = (await size.locator('code').textContent())!;
+      const [box, token] = await size.locator('i').evaluate((el, n) => {
+        const probe = document.createElement('i');
+        probe.style.width = `var(--san-size-${n})`;
+        el.parentElement!.append(probe);
+        const expected = getComputedStyle(probe).width;
+        probe.remove();
+        return [[getComputedStyle(el).width, getComputedStyle(el).height], expected];
+      }, name);
+      expect(box, `size-${name}`).toEqual([token, token]);
     }
     const play = page.locator('#foundations button', { hasText: 'Play' });
     await expect(play).toHaveAttribute('aria-pressed', 'false');
