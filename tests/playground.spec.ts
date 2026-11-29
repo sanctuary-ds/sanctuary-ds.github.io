@@ -193,7 +193,7 @@ test.describe('playground', () => {
       }, level);
       expect(shadow, `Lumen ${level}`).toBe(token);
     }
-    expect(await page.locator('#light .lumen--cast .tile b').allTextContents()).toEqual(['cast-sm', 'cast-md', 'cast-lg', 'halo']);
+    expect(await page.locator('#light .lumen--cast .tile b').allTextContents()).toEqual(['cast-sm', 'cast-md', 'cast-lg', 'focus-ring']);
   });
 
   test('the foundations read their tokens, and Play runs the motion tracks', async ({ page }) => {

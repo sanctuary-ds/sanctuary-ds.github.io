@@ -38,19 +38,19 @@ const modes = Object.entries(palette.windowModes);
     font: inherit;
     color: var(--san-text);
     background: none;
-    border: var(--san-border-width-hairline) solid transparent;
+    border: var(--san-border-width-sm) solid transparent;
     border-radius: var(--san-radius-md);
     cursor: pointer;
     transition: background-color var(--san-duration-base), translate var(--san-duration-base) var(--san-ease-enter);
   }
-  .window:focus-visible { outline: none; box-shadow: var(--san-halo); }
-  .window[aria-pressed='true'] { background: var(--san-surface-raised-1); border-color: var(--san-lead); }
+  .window:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
+  .window[aria-pressed='true'] { background: var(--san-surface-raised-1); border-color: var(--san-border); }
 
   /* A lead frame around the glass: the lancet inside, inset by the came. */
-  .window__lead { display: block; width: 100%; max-width: 8rem; aspect-ratio: 5 / 9; padding: 5px; margin-bottom: var(--san-space-3); clip-path: var(--san-shape-lancet); background: var(--san-lead-came); }
+  .window__lead { display: block; width: 100%; max-width: 8rem; aspect-ratio: 5 / 9; padding: 5px; margin-bottom: var(--san-space-3); clip-path: var(--san-shape-lancet); background: var(--san-border-came); }
 
   b { font: var(--san-type-headline-sm); }
-  .window__source { font: var(--san-type-label-md); color: var(--san-accent-ink); }
+  .window__source { font: var(--san-type-label-md); color: var(--san-accent-text); }
   small { font: var(--san-type-body-sm); color: var(--san-text-subtle); }
 
   @media (prefers-reduced-motion: no-preference) {

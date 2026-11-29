@@ -42,10 +42,10 @@ const pigmentsTable: Table = {
 const roles = [
   { suffix: '', role: 'glass-<p>', purpose: 'The color itself: fills, icons, accent text' },
   { suffix: '-lume', role: '-lume', purpose: 'Light, not text: glow, hover, gradients' },
-  { suffix: '-ink', role: '-ink', purpose: 'Accent text: links, and any text on panes or sunken stone' },
-  { suffix: '-pane', role: '-pane', purpose: 'A tinted container' },
+  { suffix: '-text', role: '-text', purpose: 'Accent text: links, and any text on containers or sunken stone' },
+  { suffix: '-container', role: '-container', purpose: 'A tinted container' },
   { suffix: '-on', role: '-on', purpose: 'Content on the color' },
-  { suffix: '-on-pane', role: '-on-pane', purpose: 'Content on the pane' },
+  { suffix: '-on-container', role: '-on-container', purpose: 'Content on the container' },
 ];
 
 // The tone of the ramp a flavor plays for a role, the same for every pigment;

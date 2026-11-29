@@ -27,7 +27,7 @@ Every token belongs to one of four materials.
 |----------|------|--------|
 | **Stone** | Surfaces, from the sunken floor to the most raised panel | `surface`, `surface-sunken`, `surface-raised-1` to `surface-raised-4` |
 | **Ink** | Text. Warm vellum on dark stone, cool ink on pale stone | `text`, `text-muted`, `text-subtle`, `text-disabled` |
-| **Lead** | Borders and dividers; `lead-came` is the near-black line between panes | `lead-soft`, `lead`, `lead-strong`, `lead-came` |
+| **Lead** | Borders and dividers; `border-came` is the near-black line between panes | `border-subtle`, `border`, `border-strong`, `border-came` |
 | **Glass** | Color: twelve pigments, each with six roles per flavor | `accent`, one `glass-` family per pigment, status and syntax aliases |
 
 Ink is tinted against the stone on purpose: warm text on cool stone is what candlelight looks like, and it keeps long reading comfortable.

@@ -83,7 +83,7 @@ The tokens change inside the element, but a background painted by an ancestor do
 
 ## Build components on roles, not pigments
 
-Read the roles that follow the theme (`accent`, `glaze-*`, `surface-*`, `text-*`, `lead-*`), not a pigment's ramp. A pigment tone read directly stays the same in every flavor, so it loses its contrast when the flavor changes.
+Read the roles that follow the theme (`accent`, `glaze-*`, `surface-*`, `text-*`, `border-*`), not a pigment's ramp. A pigment tone read directly stays the same in every flavor, so it loses its contrast when the flavor changes.
 
 To let a component be adjusted without forking it, give it its own custom properties that default to the system's:
 
@@ -101,5 +101,5 @@ To let a component be adjusted without forking it, give it its own custom proper
 ## Respect the visitor
 
 - Under `prefers-reduced-motion: reduce` every duration token is zero. Time your transitions with them, and stop your own animations under the same media query.
-- Focus rings use `--san-halo` on `:focus-visible`.
+- Focus rings use `outline: var(--san-focus-ring)` and `outline-offset: var(--san-focus-ring-offset)` on `:focus-visible`.
 - Keep text on the pairings the [accessibility page](/docs/accessibility) guarantees.

@@ -38,11 +38,11 @@ const forPigments = (make: (p: palette.PigmentId) => Pair[]) => pigments.flatMap
 export const pairings: Pairing[] = [
   { text: 'text, text-muted and text-subtle on every stone', minimum: 4.5, pairs: texts.flatMap((text) => stones.map((stone): Pair => [text, stone])) },
   { text: 'glass-<p> on every stone but surface-sunken', minimum: 4.5, pairs: forPigments((p) => stones.slice(1).map((stone): Pair => [`glass-${p}`, stone])) },
-  { text: 'glass-<p>-ink on every stone', minimum: 4.5, pairs: forPigments((p) => stones.map((stone): Pair => [`glass-${p}-ink`, stone])) },
-  { text: 'glass-<p>-ink on its pane', minimum: 4.5, pairs: forPigments((p) => [[`glass-${p}-ink`, `glass-${p}-pane`]]) },
+  { text: 'glass-<p>-text on every stone', minimum: 4.5, pairs: forPigments((p) => stones.map((stone): Pair => [`glass-${p}-text`, stone])) },
+  { text: 'glass-<p>-text on its container', minimum: 4.5, pairs: forPigments((p) => [[`glass-${p}-text`, `glass-${p}-container`]]) },
   { text: 'glass-<p>-on on its glass', minimum: 4.5, pairs: forPigments((p) => [[`glass-${p}-on`, `glass-${p}`]]) },
-  { text: 'glass-<p>-on-pane on its pane', minimum: 4.5, pairs: forPigments((p) => [[`glass-${p}-on-pane`, `glass-${p}-pane`]]) },
-  { text: 'The focus halo: glass-<p> against surface', minimum: 3, pairs: forPigments((p) => [[`glass-${p}`, 'surface']]) },
+  { text: 'glass-<p>-on-container on its container', minimum: 4.5, pairs: forPigments((p) => [[`glass-${p}-on-container`, `glass-${p}-container`]]) },
+  { text: 'The focus ring: glass-<p> against surface', minimum: 3, pairs: forPigments((p) => [[`glass-${p}`, 'surface']]) },
 ];
 
 // The lowest ratio of a pairing in a flavor, and the pair that gives it.

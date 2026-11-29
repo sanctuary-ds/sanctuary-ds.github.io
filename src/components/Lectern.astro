@@ -159,8 +159,8 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
     padding: var(--san-space-3) clamp(var(--san-space-4), 4vw, var(--san-space-12));
     background: color-mix(in oklch, var(--san-surface-sunken) 84%, transparent);
     backdrop-filter: blur(var(--san-blur-md)) saturate(1.4);
-    border-bottom: var(--san-border-width-came) solid var(--san-lead-came);
-    box-shadow: 0 1px 0 var(--san-lead-soft), var(--san-elevation-2);
+    border-bottom: var(--san-border-width-md) solid var(--san-border-came);
+    box-shadow: 0 1px 0 var(--san-border-subtle), var(--san-elevation-2);
   }
 
   .lectern__row {
@@ -177,28 +177,28 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
 
   .brand { display: inline-flex; align-items: center; gap: var(--san-space-3); color: var(--san-text); text-decoration: none; }
   .brand__mark { width: 30px; height: 30px; filter: drop-shadow(0 0 8px color-mix(in oklch, var(--san-accent) 60%, transparent)); }
-  .brand__lead { fill: var(--san-lead-came); }
-  .brand__panes path { stroke: var(--san-lead-came); stroke-width: 1; }
+  .brand__lead { fill: var(--san-border-came); }
+  .brand__panes path { stroke: var(--san-border-came); stroke-width: 1; }
   .brand__panes path:nth-child(3n + 1) { fill: var(--san-window-b); }
   .brand__panes path:nth-child(3n + 2) { fill: var(--san-window-c); }
   .brand__panes path:nth-child(3n) { fill: var(--san-window-a); }
-  .brand__eye { fill: var(--san-glass-gilt); stroke: var(--san-lead-came); }
+  .brand__eye { fill: var(--san-glass-gilt); stroke: var(--san-border-came); }
   .brand__name { font: 600 1.5rem/1 var(--san-font-family-display); letter-spacing: 0.01em; }
 
   /* The chapels, from the same list as the home page's gallery. */
   .lectern__nav { display: flex; flex-wrap: wrap; gap: var(--san-space-5); margin-inline-start: auto; font: var(--san-type-label-lg); }
   .lectern__nav a { color: var(--san-text-muted); text-decoration: none; transition: color var(--san-duration-fast) var(--san-ease-standard); }
-  .lectern__nav a:hover { color: var(--san-accent-ink); }
+  .lectern__nav a:hover { color: var(--san-accent-text); }
   .lectern__nav .is-planned { color: var(--san-text-disabled); cursor: default; }
 
   /* Utilities after the chapels, set apart by a lead line. */
-  .lectern__tools { display: flex; align-items: center; gap: var(--san-space-3); padding-inline-start: var(--san-space-5); border-inline-start: var(--san-border-width-hairline) solid var(--san-lead-soft); }
+  .lectern__tools { display: flex; align-items: center; gap: var(--san-space-3); padding-inline-start: var(--san-space-5); border-inline-start: var(--san-border-width-sm) solid var(--san-border-subtle); }
 
   .lectern__toggle {
     display: none;
     height: var(--san-size-control-sm);
     padding: 0 var(--san-space-3);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-sm);
     background: transparent;
     color: var(--san-text);
@@ -213,14 +213,14 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
     width: var(--san-size-control-sm);
     height: var(--san-size-control-sm);
     padding: 0;
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-full);
     background: transparent;
     color: var(--san-text-subtle);
     cursor: pointer;
   }
   .lectern__keys svg { width: var(--san-size-icon-sm); height: var(--san-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-  .lectern__keys[aria-checked='true'] { color: var(--san-accent-ink); border-color: var(--san-accent); }
+  .lectern__keys[aria-checked='true'] { color: var(--san-accent-text); border-color: var(--san-accent); }
   .lectern__keys:hover { color: var(--san-text); }
 
   .lectern__github {
@@ -228,7 +228,7 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
     place-items: center;
     width: var(--san-size-control-sm);
     height: var(--san-size-control-sm);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-full);
     color: var(--san-text-muted);
   }
@@ -246,9 +246,9 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
 
   .seg {
     display: inline-flex;
-    padding: var(--san-space-half);
-    gap: var(--san-space-half);
-    background: var(--san-lead-came);
+    padding: var(--san-space-0-5);
+    gap: var(--san-space-0-5);
+    background: var(--san-border-came);
     border-radius: var(--san-radius-sm);
   }
 
@@ -280,7 +280,7 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
     height: 1rem;
     padding: 0;
     rotate: 45deg;
-    border: var(--san-border-width-came) solid var(--san-lead-came);
+    border: var(--san-border-width-md) solid var(--san-border-came);
     border-radius: var(--san-radius-xs);
     background: var(--c);
     cursor: pointer;
@@ -309,11 +309,11 @@ const pressed = (axis: keyof typeof axes, id: string) => ariaBoolean(defaultThem
     content: '';
     position: absolute;
     inset: auto 2px 0;
-    height: var(--san-border-width-came);
+    height: var(--san-border-width-md);
     background: var(--san-text);
   }
 
-  :focus-visible { outline: none; box-shadow: var(--san-halo); }
+  :focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
 
   /* The showcase hides its section links on small screens; the site cannot lose
      its navigation, so the chapels scroll sideways instead. */

@@ -22,7 +22,7 @@ Matins plays each glass one tone deeper than the other dark flavors, so color st
 
 Stone is the surface, from the sunken floor to the most raised panel. Ink is the text, tinted against the stone on purpose: warm text on cool stone is what candlelight looks like, and it keeps long reading comfortable. Lead is the line between panes, a border that is structure, not decoration.
 
-<TokenTable groups={['surface', 'text', 'lead']} />
+<TokenTable groups={['surface', 'text', 'border']} />
 
 ## Pigments
 
@@ -34,17 +34,17 @@ Each pigment is a ramp of eleven tones, from `50` to `950`. Lightness is fixed p
 
 ## Glass roles
 
-A flavor chooses which tone of a pigment plays each role. `<p>` stands for any pigment, so `glass-cobalt-ink` is the ink role of cobalt. The tones below are read from the palette.
+A flavor chooses which tone of a pigment plays each role. `<p>` stands for any pigment, so `glass-cobalt-text` is the text role of cobalt. The tones below are read from the palette.
 
 <PaletteTable of="glass-roles" />
 
-The accent is one pigment's glass under another name: `accent`, `accent-lume`, `accent-ink` and so on follow `data-san-accent`, or the flavor's own accent when it is not set. The status colors work the same way, each with the same six roles:
+The accent is one pigment's glass under another name: `accent`, `accent-lume`, `accent-text` and so on follow `data-san-accent`, or the flavor's own accent when it is not set. The status colors work the same way, each with the same six roles:
 
 <TokenTable groups={['danger', 'warning', 'success', 'info']} />
 
 Each flavor's own accent stays off the four status pigments, so a primary action never matches a status out of the box. An accent you set yourself can be one: `data-san-accent="ruby"` makes `accent` the same color as `danger`. Color alone never carries a status; pair it with a label or an icon.
 
-The [accessibility page](/docs/accessibility) computes every guarantee; in short: `ink` is safe for text on every stone, `on` on the glass and `on-pane` on the pane. `lume` carries no text guarantee: it is light, so use it for glows, hover and gradients, never for words.
+The [accessibility page](/docs/accessibility) computes every guarantee; in short: `text` is safe for text on every stone, `on` on the glass and `on-container` on the container. `lume` carries no text guarantee: it is light, so use it for glows, hover and gradients, never for words.
 
 ## Glazing
 

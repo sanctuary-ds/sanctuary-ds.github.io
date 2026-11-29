@@ -3,7 +3,7 @@
 // visual decision comes from core tokens, and `glazed` follows the glazing axis.
 interface Props {
   href?: string;
-  variant?: 'glazed' | 'pane' | 'outline' | 'ghost' | 'danger';
+  variant?: 'glazed' | 'container' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   class?: string;
@@ -34,7 +34,7 @@ const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, clas
     gap: var(--san-space-2);
     height: var(--san-size-control-md);
     padding: 0 var(--san-space-5);
-    border: var(--san-border-width-hairline) solid transparent;
+    border: var(--san-border-width-sm) solid transparent;
     border-radius: var(--san-radius-sm);
     background: transparent;
     color: var(--san-text);
@@ -55,7 +55,7 @@ const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, clas
   .btn:hover::after { background: var(--san-state-layer-hover); }
   .btn:active::after { background: var(--san-state-layer-pressed); }
   .btn:active { translate: 0 1px; }
-  .btn:focus-visible { outline: none; box-shadow: var(--san-halo); }
+  .btn:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
   .btn:disabled { opacity: var(--san-opacity-disabled-content); filter: saturate(0.2); cursor: not-allowed; }
   .btn:disabled::after { display: none; }
 
@@ -71,9 +71,9 @@ const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, clas
   }
   .btn--glazed:hover { background: var(--san-glaze-sheen), var(--san-glaze-bg-hover); box-shadow: var(--san-cast-md), var(--san-elevation-2); }
   .btn--glazed::after { display: none; }
-  .btn--pane { background: var(--san-accent-pane); color: var(--san-accent-on-pane); }
+  .btn--container { background: var(--san-accent-container); color: var(--san-accent-on-container); }
   .btn--danger { background: var(--san-danger); color: var(--san-danger-on); }
-  .btn--outline { border-color: var(--san-lead-strong); }
+  .btn--outline { border-color: var(--san-border-strong); }
   .btn--outline:hover { border-color: var(--san-accent); }
-  .btn--ghost { color: var(--san-accent-ink); }
+  .btn--ghost { color: var(--san-accent-text); }
 </style>

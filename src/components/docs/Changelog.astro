@@ -49,11 +49,11 @@ const { note, releases } = changelog.data;
 
   /* A release opens under a lead line, its number set large; its sections hang
      from a came on the left, so where a release starts and ends reads at a glance. */
-  .release { margin-top: var(--san-space-10); padding-top: var(--san-space-6); border-top: var(--san-border-width-hairline) solid var(--san-lead-soft); }
+  .release { margin-top: var(--san-space-10); padding-top: var(--san-space-6); border-top: var(--san-border-width-sm) solid var(--san-border-subtle); }
   .release__head { display: flex; flex-wrap: wrap; gap: var(--san-space-1) var(--san-space-4); align-items: baseline; justify-content: space-between; }
   .release h2 { margin: 0; font: var(--san-type-headline-md); letter-spacing: var(--san-type-headline-md-tracking); scroll-margin-top: var(--san-space-8); }
   .release__meta { margin: 0; font: var(--san-type-body-sm); color: var(--san-text-subtle); }
-  .release__body { margin-top: var(--san-space-4); padding-left: var(--san-space-5); border-left: var(--san-border-width-came) solid var(--san-lead); }
+  .release__body { margin-top: var(--san-space-4); padding-left: var(--san-space-5); border-left: var(--san-border-width-md) solid var(--san-border); }
   .release__section + .release__section { margin-top: var(--san-space-5); }
   .release__section :global(ul) { margin: var(--san-space-2) 0 0; }
 
@@ -73,10 +73,10 @@ const { note, releases } = changelog.data;
   /* Breaking changes: the warning shape and its name, then the color. */
   .release__breaking {
     padding: var(--san-space-3) var(--san-space-4);
-    border: var(--san-border-width-hairline) solid color-mix(in oklch, var(--san-warning) 35%, transparent);
-    border-left: var(--san-border-width-heavy) solid var(--san-warning);
+    border: var(--san-border-width-sm) solid color-mix(in oklch, var(--san-warning) 35%, transparent);
+    border-left: var(--san-border-width-lg) solid var(--san-warning);
     border-radius: var(--san-radius-sm);
-    background: color-mix(in oklch, var(--san-warning-pane) 45%, var(--san-surface-raised-1));
+    background: color-mix(in oklch, var(--san-warning-container) 45%, var(--san-surface-raised-1));
   }
-  .release__breaking h3 { color: var(--san-warning-ink); }
+  .release__breaking h3 { color: var(--san-warning-text); }
 </style>
