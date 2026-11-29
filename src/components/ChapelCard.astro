@@ -45,7 +45,7 @@ const { name, title, text, href, cta, accent, available } = chapel;
     grid-template-rows: 13rem auto;
     overflow: hidden;
     background: var(--san-surface-raised-2);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-md);
     box-shadow: var(--san-elevation-2);
     transition: box-shadow var(--san-duration-base) var(--san-ease-standard);
@@ -65,7 +65,7 @@ const { name, title, text, href, cta, accent, available } = chapel;
   .chapel__link { color: inherit; text-decoration: none; }
   .chapel__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .chapel__link:focus-visible { outline: none; }
-  .chapel:has(.chapel__link:focus-visible) { box-shadow: var(--san-halo); }
+  .chapel:has(.chapel__link:focus-visible) { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
   .chapel:has(.chapel__link):hover { box-shadow: var(--san-elevation-3), var(--san-cast-md); }
 
   .chapel__cta {
@@ -84,7 +84,7 @@ const { name, title, text, href, cta, accent, available } = chapel;
     align-items: center;
     height: 1.75rem;
     padding: 0 var(--san-space-3);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-full);
     background: var(--san-surface-raised-2);
     color: var(--san-text-muted);

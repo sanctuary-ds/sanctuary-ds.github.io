@@ -35,7 +35,7 @@ export const ramps = entriesOf(palette.pigments).map(([id, pigment]) => ({
 // to the strongest text.
 const ROLE_NAMES: palette.ColorName[] = [
   'surface-sunken', 'surface', 'surface-raised-1', 'surface-raised-2', 'surface-raised-3', 'surface-raised-4',
-  'lead-soft', 'lead', 'lead-strong', 'lead-came', 'text-disabled', 'text-subtle', 'text-muted', 'text',
+  'border-subtle', 'border', 'border-strong', 'border-came', 'text-disabled', 'text-subtle', 'text-muted', 'text',
 ];
 
 export const roles = ROLE_NAMES.map((role) => ({
@@ -54,7 +54,7 @@ const perFlavor = (selector: (flavor: string) => string) =>
 
 export const pigmentStyles =
   // The tone the current flavor uses as its glass is outlined and numbered.
-  `${perFlavor((flavor) => `.tone[data-glass-in~="${flavor}"]`)}{outline:var(--san-border-width-came) solid var(--san-text);outline-offset:1px;z-index:1;}` +
+  `${perFlavor((flavor) => `.tone[data-glass-in~="${flavor}"]`)}{outline:var(--san-border-width-md) solid var(--san-text);outline-offset:1px;z-index:1;}` +
   `${perFlavor((flavor) => `.tone[data-glass-in~="${flavor}"] span`)}{opacity:0.9;}` +
   // Only the current flavor's hex is shown.
   `${perFlavor((flavor) => `[data-for-flavor]:not([data-for-flavor="${flavor}"])`)}{display:none;}`;

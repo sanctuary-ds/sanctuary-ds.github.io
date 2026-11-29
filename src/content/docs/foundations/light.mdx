@@ -1,6 +1,6 @@
 ---
 title: Light
-description: "Elevation as illumination: Lumen for hierarchy, Cast for state, Halo for focus."
+description: "Elevation as illumination: Lumen for hierarchy, Cast for state, the focus ring for focus."
 section: foundations
 order: 4
 ---
@@ -28,14 +28,14 @@ The shadows are drawn in `umbra-key` and `umbra-ambient`, which each flavor sets
 
 Cast is the colored glow that glass throws on its surroundings: `--san-cast-sm`, `--san-cast-md` and `--san-cast-lg`. It signals energy: hover, selection, an active window. Cast follows the accent, so it exists only in the stylesheet, computed from it.
 
-## Halo
+## Focus ring
 
-`--san-halo` is the focus ring: a band of stone and then a ring of the accent, which clears the 3:1 contrast that WCAG asks of focus indicators.
+`--san-focus-ring` is the focus ring: an outline of the accent, `--san-focus-ring-width` wide and drawn `--san-focus-ring-offset` away from the control, which clears the 3:1 contrast that WCAG asks of focus indicators. It is an outline, not a shadow, so it stays visible in forced colors mode. The shorthand only fits `outline`; to recolor the ring for a state, compose the parts (`--san-focus-ring-width`, `--san-focus-ring-color`) instead.
 
 ```css
 .button:focus-visible {
-  outline: none;
-  box-shadow: var(--san-halo);
+  outline: var(--san-focus-ring);
+  outline-offset: var(--san-focus-ring-offset);
 }
 ```
 

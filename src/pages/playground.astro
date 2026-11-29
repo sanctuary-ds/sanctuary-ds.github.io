@@ -62,8 +62,8 @@ const sections = [
   {
     id: 'foundations',
     name: 'Foundations',
-    title: 'Type, shape, space and motion',
-    intro: 'The systemic layer: every value below is a DTCG token with a matching custom property.',
+    title: 'Type, shape, space, size and motion',
+    intro: 'The systemic layer: every value below is a custom property, and all but the two arches are DTCG tokens. The arches are CSS-only clip paths, which DTCG cannot describe.',
   },
   {
     id: 'rice',
@@ -154,15 +154,15 @@ const byId = Object.fromEntries(sections.map((entry, index) => [entry.id, { ...e
     gap: var(--san-space-2);
     height: var(--san-size-control-sm);
     padding: 0 var(--san-space-3);
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     border-radius: var(--san-radius-full);
     color: var(--san-text);
     font: var(--san-type-label-lg);
     text-decoration: none;
   }
-  .index a:hover { border-color: var(--san-accent); color: var(--san-accent-ink); }
-  .index a:focus-visible { outline: none; box-shadow: var(--san-halo); }
-  .index span { font: var(--san-type-inscription); letter-spacing: var(--san-type-inscription-tracking); color: var(--san-accent-ink); }
+  .index a:hover { border-color: var(--san-accent); color: var(--san-accent-text); }
+  .index a:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
+  .index span { font: var(--san-type-inscription); letter-spacing: var(--san-type-inscription-tracking); color: var(--san-accent-text); }
 
   .sub { margin: var(--san-space-12) 0 var(--san-space-3); font: var(--san-type-headline-sm); }
   .note { max-width: var(--san-size-measure); margin: 0 0 var(--san-space-6); color: var(--san-text-muted); }

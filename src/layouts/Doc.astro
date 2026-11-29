@@ -77,20 +77,20 @@ const current = (href: string) => (href === here ? 'page' : undefined);
 
   .docs__version { margin: 0; font: var(--san-type-body-sm); color: var(--san-text-subtle); }
   .docs__version code { color: var(--san-text-muted); }
-  .docs__nav .docs__version a { display: inline; padding: 0; border: 0; color: var(--san-accent-ink); font: inherit; font-weight: 600; text-decoration: underline; }
+  .docs__nav .docs__version a { display: inline; padding: 0; border: 0; color: var(--san-accent-text); font: inherit; font-weight: 600; text-decoration: underline; }
   .docs__nav h2 { margin: 0 0 var(--san-space-2); font: var(--san-type-inscription); letter-spacing: var(--san-type-inscription-tracking); text-transform: uppercase; color: var(--san-text-subtle); }
   .docs__nav ul { display: grid; gap: var(--san-space-1); margin: 0; padding: 0; list-style: none; }
   .docs__nav a {
     display: block;
     padding: var(--san-space-1) var(--san-space-3);
-    border-left: var(--san-border-width-came) solid var(--san-lead-soft);
+    border-left: var(--san-border-width-md) solid var(--san-border-subtle);
     color: var(--san-text-muted);
     font: var(--san-type-label-lg);
     text-decoration: none;
   }
-  .docs__nav a:hover { color: var(--san-accent-ink); }
+  .docs__nav a:hover { color: var(--san-accent-text); }
   .docs__nav a[aria-current='page'] { border-left-color: var(--san-accent); color: var(--san-text); }
-  .docs__nav a:focus-visible { outline: none; border-radius: var(--san-radius-xs); box-shadow: var(--san-halo); }
+  .docs__nav a:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); border-radius: var(--san-radius-xs); }
 
   /* The text comes from Markdown, so its elements are reached through :global.
      Lists the page builds itself carry a class and keep their own layout. */
@@ -103,8 +103,8 @@ const current = (href: string) => (href === here ? 'page' : undefined);
   .prose :global(:is(p, ul, ol, table, pre)) { margin: 0 0 var(--san-space-4); }
   .prose :global(:is(ul, ol):not([class])) { padding-left: var(--san-space-6); }
   .prose :global(:is(ul, ol):not([class]) > li + li) { margin-top: var(--san-space-2); }
-  .prose :global(a) { color: var(--san-accent-ink); }
-  .prose :global(a:focus-visible) { outline: none; border-radius: var(--san-radius-xs); box-shadow: var(--san-halo); }
+  .prose :global(a) { color: var(--san-accent-text); }
+  .prose :global(a:focus-visible) { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); border-radius: var(--san-radius-xs); }
   .prose :global(code) { font: var(--san-type-code-md); }
   .prose :global(:not(pre) > code) { padding: 0 var(--san-space-1); border-radius: var(--san-radius-xs); background: var(--san-surface-sunken); }
   /* Long lines wrap instead of scrolling, so every line can be read without a
@@ -113,19 +113,19 @@ const current = (href: string) => (href === here ? 'page' : undefined);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     padding: var(--san-space-4);
-    border: var(--san-border-width-hairline) solid var(--san-lead-soft);
-    border-left: var(--san-border-width-heavy) solid var(--san-accent);
+    border: var(--san-border-width-sm) solid var(--san-border-subtle);
+    border-left: var(--san-border-width-lg) solid var(--san-accent);
     border-radius: var(--san-radius-sm);
     background: var(--san-surface-sunken);
   }
   .prose :global(table) { border-collapse: collapse; }
   .prose :global(table:not([class])) { display: block; overflow-x: auto; }
-  .prose :global(:is(th, td)) { padding: var(--san-space-2) var(--san-space-4); border-bottom: var(--san-border-width-hairline) solid var(--san-lead-soft); text-align: left; vertical-align: top; }
+  .prose :global(:is(th, td)) { padding: var(--san-space-2) var(--san-space-4); border-bottom: var(--san-border-width-sm) solid var(--san-border-subtle); text-align: left; vertical-align: top; }
   .prose :global(th) { font: var(--san-type-label-lg); }
   .prose :global(td:first-child code) { white-space: nowrap; }
 
   @media (max-width: 48rem) {
     .docs { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'nav'; }
-    .docs__nav { padding-top: var(--san-space-8); border-top: var(--san-border-width-hairline) solid var(--san-lead-soft); }
+    .docs__nav { padding-top: var(--san-space-8); border-top: var(--san-border-width-sm) solid var(--san-border-subtle); }
   }
 </style>

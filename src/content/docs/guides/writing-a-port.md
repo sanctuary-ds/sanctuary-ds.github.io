@@ -57,9 +57,9 @@ for (const [id, flavor] of Object.entries(palette.flavors)) {
     `selection_background ${color('surface-raised-4')}`,
     `cursor ${color('accent')}`,
     `cursor_text_color ${color('accent-on')}`,
-    `url_color ${color('accent-ink')}`,
+    `url_color ${color('accent-text')}`,
     `active_border_color ${color('accent')}`,
-    `inactive_border_color ${color('lead')}`,
+    `inactive_border_color ${color('border')}`,
     ...ansi.map((name, index) => `color${index} ${color(`ansi-${name}`)}`),
     ...ansi.map((name, index) => `color${index + 8} ${color(`ansi-bright-${name}`)}`),
   ];
@@ -73,8 +73,8 @@ Run it with `node build.js` on Node 22 or later. The same loop fits any format: 
 
 - Backgrounds are stone: `surface`, with `surface-sunken` for tab bars and wells, and the raised levels for selections and popups.
 - Text is ink: `text`, then `text-muted` and `text-subtle` for what matters less.
-- Borders are lead: `lead` for inactive borders, the accent for the active one.
-- Accent text, such as links, uses `accent-ink`; content on an accent fill uses `accent-on`.
+- Borders are lead: `border` for inactive borders, the accent for the active one.
+- Accent text, such as links, uses `accent-text`; content on an accent fill uses `accent-on`.
 
 These pairings keep the contrast the [accessibility page](/docs/accessibility) guarantees. A port that pairs other colors should check its own.
 

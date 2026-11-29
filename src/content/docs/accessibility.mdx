@@ -21,19 +21,19 @@ Each pigment's ramp fixes the lightness of every tone across hues, which is why 
 ### What the guarantees do not cover
 
 - **`lume` is light, not text.** `glass-<p>-lume` and `accent-lume` have no text guarantee. Use them for glows, hover and gradients, never for words.
-- **Glass on sunken stone.** On `surface-sunken` (inputs, wells), accent text uses `ink`, not the glass itself.
+- **Glass on sunken stone.** On `surface-sunken` (inputs, wells), accent text uses `text` (`accent-text`), not the glass itself.
 - **Disabled text.** `text-disabled` is deliberately faint. WCAG exempts inactive controls, but never put content a visitor needs in it.
 - **Your own colors.** Colors mixed outside the tokens, text over images, and the named windows as backgrounds are not checked. Test what you build.
 - **Color alone.** Contrast makes color legible, not meaningful: a state shown only by color still needs a label, an icon or a shape.
 
 ## Focus
 
-`--san-halo` draws the focus ring: a band of stone, then a ring of the accent. The accent clears 3:1 against `surface` in every flavor (the last row above). Use it on `:focus-visible`, so a ring appears for keyboard visitors without flashing on every click:
+`--san-focus-ring` draws the focus ring: an outline of the accent, set off from the control by `--san-focus-ring-offset`. The accent clears 3:1 against `surface` in every flavor (the last row above). Because it is an outline, the ring survives forced colors mode, where shadows are dropped. Use it on `:focus-visible`, so a ring appears for keyboard visitors without flashing on every click:
 
 ```css
 .button:focus-visible {
-  outline: none;
-  box-shadow: var(--san-halo);
+  outline: var(--san-focus-ring);
+  outline-offset: var(--san-focus-ring-offset);
 }
 ```
 

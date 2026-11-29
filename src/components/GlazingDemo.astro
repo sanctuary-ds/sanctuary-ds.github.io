@@ -45,7 +45,7 @@ const glazings = Object.entries(palette.glazings);
     width: 100%;
     padding: var(--san-space-8) var(--san-space-5);
     margin-bottom: var(--san-space-2);
-    border: var(--san-border-width-came) solid var(--san-lead-came);
+    border: var(--san-border-width-md) solid var(--san-border-came);
     border-radius: var(--san-radius-md);
     background:
       radial-gradient(circle at 18% 28%, color-mix(in oklch, var(--san-window-b) 55%, transparent), transparent 42%),
@@ -59,7 +59,7 @@ const glazings = Object.entries(palette.glazings);
   .glazing__pane {
     background: var(--san-glaze-sheen), var(--san-glaze-bg);
     color: var(--san-glaze-fg);
-    border: var(--san-border-width-hairline) solid var(--san-glaze-border);
+    border: var(--san-border-width-sm) solid var(--san-glaze-border);
     box-shadow: var(--san-glaze-glow);
     backdrop-filter: var(--san-glaze-blur);
   }
@@ -69,7 +69,7 @@ const glazings = Object.entries(palette.glazings);
     position: relative;
     width: 2.5rem;
     height: 1.375rem;
-    border: var(--san-border-width-hairline) solid var(--san-glaze-border);
+    border: var(--san-border-width-sm) solid var(--san-glaze-border);
     border-radius: var(--san-radius-full);
     background: var(--san-glaze-sheen), var(--san-glaze-bg);
     box-shadow: var(--san-cast-sm);
@@ -80,7 +80,7 @@ const glazings = Object.entries(palette.glazings);
   .use {
     height: var(--san-size-control-sm);
     padding: 0 var(--san-space-3);
-    border: var(--san-border-width-hairline) solid var(--san-lead-strong);
+    border: var(--san-border-width-sm) solid var(--san-border-strong);
     border-radius: var(--san-radius-sm);
     background: transparent;
     color: var(--san-text);
@@ -88,6 +88,6 @@ const glazings = Object.entries(palette.glazings);
     cursor: pointer;
   }
   .use:hover { border-color: var(--san-accent); }
-  .use:focus-visible { outline: none; box-shadow: var(--san-halo); }
-  .use[aria-pressed='true'] { border-color: var(--san-accent); color: var(--san-accent-ink); }
+  .use:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
+  .use[aria-pressed='true'] { border-color: var(--san-accent); color: var(--san-accent-text); }
 </style>

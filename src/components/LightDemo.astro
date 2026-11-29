@@ -8,11 +8,12 @@ const levels = surfaces.map((surface, level) => ({
   surface,
   label: level === 5 ? 'raised-4, deeper umbra' : surface.replace('surface-', ''),
 }));
+// The focus ring is an outline, not a shadow, so its tile draws it as one.
 const casts = [
-  { token: 'cast-sm', use: 'focus, chips' },
-  { token: 'cast-md', use: 'hovered glass' },
-  { token: 'cast-lg', use: 'heroes, active windows' },
-  { token: 'halo', use: 'focus ring' },
+  { token: 'cast-sm', use: 'focus, chips', style: 'box-shadow: var(--san-cast-sm)' },
+  { token: 'cast-md', use: 'hovered glass', style: 'box-shadow: var(--san-cast-md)' },
+  { token: 'cast-lg', use: 'heroes, active windows', style: 'box-shadow: var(--san-cast-lg)' },
+  { token: 'focus-ring', use: 'focus, as an outline', style: 'outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset)' },
 ];
 ---
 
@@ -28,8 +29,8 @@ const casts = [
 </div>
 <div class="lumen lumen--cast">
   {
-    casts.map(({ token, use }) => (
-      <div class="tile tile--cast" style={`box-shadow: var(--san-${token})`}>
+    casts.map(({ token, use, style }) => (
+      <div class="tile tile--cast" style={style}>
         <b>{token}</b>
         <span>{use}</span>
       </div>
@@ -43,10 +44,10 @@ const casts = [
   .tile {
     display: grid;
     align-content: end;
-    gap: var(--san-space-half);
+    gap: var(--san-space-0-5);
     height: 7.5rem;
     padding: var(--san-space-4);
-    border: var(--san-border-width-hairline) solid var(--san-lead-soft);
+    border: var(--san-border-width-sm) solid var(--san-border-subtle);
     border-radius: var(--san-radius-md);
   }
   .tile b { font: var(--san-type-title-sm); }

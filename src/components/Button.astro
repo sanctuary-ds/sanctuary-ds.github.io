@@ -3,7 +3,7 @@
 // visual decision comes from core tokens, and `glazed` follows the glazing axis.
 interface Props {
   href?: string;
-  variant?: 'glazed' | 'pane' | 'outline' | 'ghost' | 'danger';
+  variant?: 'glazed' | 'container' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   class?: string;
@@ -34,7 +34,7 @@ const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, clas
     gap: var(--san-space-2);
     height: var(--san-size-control-md);
     padding: 0 var(--san-space-5);
-    border: var(--san-border-width-hairline) solid transparent;
+    border: var(--san-border-width-sm) solid transparent;
     border-radius: var(--san-radius-sm);
     background: transparent;
     color: var(--san-text);
@@ -55,8 +55,7 @@ const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, clas
   .btn:hover::after { background: var(--san-state-layer-hover); }
   .btn:active::after { background: var(--san-state-layer-pressed); }
   .btn:active { translate: 0 1px; }
-  .btn:focus-visible { outline: none; box-shadow: var(--san-halo); }
-  .btn:disabled { opacity: var(--san-opacity-disabled-content); filter: saturate(0.2); cursor: not-allowed; }
+  .btn:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
   .btn:disabled::after { display: none; }
 
   .btn--sm { height: var(--san-size-control-sm); padding: 0 var(--san-space-3); font: var(--san-type-label-md); }
@@ -71,9 +70,30 @@ const classes = ['btn', `btn--${variant}`, size !== 'md' && `btn--${size}`, clas
   }
   .btn--glazed:hover { background: var(--san-glaze-sheen), var(--san-glaze-bg-hover); box-shadow: var(--san-cast-md), var(--san-elevation-2); }
   .btn--glazed::after { display: none; }
-  .btn--pane { background: var(--san-accent-pane); color: var(--san-accent-on-pane); }
-  .btn--danger { background: var(--san-danger); color: var(--san-danger-on); }
-  .btn--outline { border-color: var(--san-lead-strong); }
+  .btn--container { background: var(--san-accent-container); color: var(--san-accent-on-container); }
+  /* The danger button holds its glass like the accent does: it follows the glazing axis. */
+  .btn--danger {
+    background: var(--san-danger-glaze-sheen), var(--san-danger-glaze-bg);
+    color: var(--san-danger-glaze-fg);
+    border-color: var(--san-danger-glaze-border);
+    box-shadow: var(--san-danger-glaze-glow), var(--san-elevation-1);
+    backdrop-filter: var(--san-danger-glaze-blur);
+  }
+  .btn--danger:hover { background: var(--san-danger-glaze-sheen), var(--san-danger-glaze-bg-hover); box-shadow: var(--san-danger-cast-md), var(--san-elevation-2); }
+  .btn--danger::after { display: none; }
+  .btn--outline { border-color: var(--san-border-strong); }
   .btn--outline:hover { border-color: var(--san-accent); }
-  .btn--ghost { color: var(--san-accent-ink); }
+  .btn--ghost { color: var(--san-accent-text); }
+
+  /* Disabled reads its own tokens, after every variant so none of them leaks through. */
+  .btn:disabled,
+  .btn:disabled:hover {
+    background: var(--san-surface-disabled);
+    border-color: var(--san-border-disabled);
+    color: var(--san-text-disabled);
+    box-shadow: none;
+    backdrop-filter: none;
+    translate: none;
+    cursor: not-allowed;
+  }
 </style>

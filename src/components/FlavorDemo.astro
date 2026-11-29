@@ -54,14 +54,14 @@ const flavors = Object.entries(palette.flavors);
     font: inherit;
     background: var(--san-surface);
     color: var(--san-text);
-    border: var(--san-border-width-came) solid var(--san-lead);
+    border: var(--san-border-width-md) solid var(--san-border);
     border-radius: var(--san-radius-md);
     box-shadow: var(--san-elevation-2);
     cursor: pointer;
     transition: translate var(--san-duration-base) var(--san-ease-enter), box-shadow var(--san-duration-base);
   }
   .flavor:hover { box-shadow: var(--san-elevation-4); }
-  .flavor:focus-visible { outline: none; box-shadow: var(--san-halo); }
+  .flavor:focus-visible { outline: var(--san-focus-ring); outline-offset: var(--san-focus-ring-offset); }
   .flavor[aria-pressed='true'] { border-color: var(--san-accent); box-shadow: var(--san-cast-md), var(--san-elevation-3); }
 
   .flavor__sky {
@@ -76,12 +76,12 @@ const flavors = Object.entries(palette.flavors);
   .flavor__name { font: var(--san-type-headline-md); }
   .flavor__blurb { font: var(--san-type-body-sm); color: var(--san-text-muted); min-height: 3.75rem; }
 
-  .flavor__stack { display: flex; align-items: center; margin-top: var(--san-space-2); border: var(--san-border-width-hairline) solid var(--san-lead); border-radius: var(--san-radius-xs); overflow: hidden; }
+  .flavor__stack { display: flex; align-items: center; margin-top: var(--san-space-2); border: var(--san-border-width-sm) solid var(--san-border); border-radius: var(--san-radius-xs); overflow: hidden; }
   .flavor__stack i { flex: 1; height: 1.75rem; }
   .flavor__stack i:nth-child(1) { background: var(--san-surface-sunken); }
   .flavor__stack i:nth-child(2) { background: var(--san-surface-raised-1); }
   .flavor__stack i:nth-child(3) { background: var(--san-surface-raised-3); }
-  .flavor__stack i:nth-child(4) { background: var(--san-lead-strong); }
+  .flavor__stack i:nth-child(4) { background: var(--san-border-strong); }
   .flavor__stack i:nth-child(5) { background: var(--san-accent); }
   .flavor__stack b { padding: 0 var(--san-space-3); font: var(--san-type-title-md); }
 

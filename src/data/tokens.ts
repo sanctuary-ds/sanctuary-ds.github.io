@@ -24,7 +24,7 @@ export interface Token {
   name: string;
   /** Whether the stylesheet declares the token as a public custom property. */
   property: boolean;
-  /** The first segment of the DTCG path, such as surface. */
+  /** The first segment of the DTCG path, such as surface (border-width for border.width). */
   group: string;
   /** The second segment, such as ruby in glass.ruby.lume, when there is one. */
   subgroup?: string;
@@ -112,9 +112,15 @@ const flavorContexts = resolver.modifiers.flavor.contexts as Record<string, { $r
 export const flavors = Object.keys(flavorContexts);
 const perFlavor = Object.fromEntries(flavors.map((flavor) => [flavor, sources(flavorContexts[flavor])]));
 
+// The group a token belongs to: the first segment of its path. The border
+// group holds both the flavors' border colors and the shape's border widths, so
+// the widths get a group of their own, border-width, after their custom
+// property, and each lands beside its kin.
+const groupOf = (path: string[]) => (path[0] === 'border' && path[1] === 'width' ? 'border-width' : path[0]);
+
 const tokens: Token[] = [];
 const add = (leaf: Leaf, token: Partial<Token>) =>
-  tokens.push({ name: displayName(leaf.path), property: isProperty(leaf.path), group: leaf.path[0], subgroup: leaf.path.length > 2 ? leaf.path[1] : undefined, type: leaf.type, description: leaf.description, ...token });
+  tokens.push({ name: displayName(leaf.path), property: isProperty(leaf.path), group: groupOf(leaf.path), subgroup: leaf.path.length > 2 ? leaf.path[1] : undefined, type: leaf.type, description: leaf.description, ...token });
 
 // The hex a color token shows in a flavor, following aliases through the
 // shared sets and that flavor's own tokens.
@@ -169,21 +175,22 @@ export { tokens };
 // The sections of the reference, in order. Every DTCG group must belong to one,
 // so a group the core adds later fails the build instead of going missing.
 export const sections = [
-  { id: 'stone', title: 'Stone, ink and lead', groups: ['surface', 'text', 'lead', 'umbra', 'scrim'] },
+  { id: 'stone', title: 'Stone, text and border', groups: ['surface', 'text', 'border', 'umbra', 'scrim'] },
   { id: 'glass', title: 'Glass', groups: ['glass'] },
-  { id: 'accent', title: 'Accent', groups: ['accent'] },
+  { id: 'accent', title: 'Accent and selection', groups: ['accent', 'selection'] },
   { id: 'status', title: 'Status', groups: ['danger', 'warning', 'success', 'info'] },
   { id: 'syntax', title: 'Syntax', groups: ['syntax'] },
   { id: 'terminal', title: 'Terminal', groups: ['ansi'] },
   { id: 'windows', title: 'Named windows', groups: ['window'] },
   { id: 'pigments', title: 'Pigments', groups: ['pigment'] },
-  { id: 'space', title: 'Space and size', groups: ['space', 'size'] },
+  { id: 'space', title: 'Space', groups: ['space'] },
+  { id: 'size', title: 'Size', groups: ['size'] },
   { id: 'layout', title: 'Layout', groups: ['breakpoint', 'z'] },
-  { id: 'shape', title: 'Shape', groups: ['radius', 'border'] },
+  { id: 'shape', title: 'Shape', groups: ['radius', 'border-width'] },
   { id: 'type', title: 'Type', groups: ['font', 'type'] },
   { id: 'motion', title: 'Motion', groups: ['duration', 'ease'] },
   { id: 'light', title: 'Light', groups: ['elevation'] },
-  { id: 'effect', title: 'Effect', groups: ['blur', 'opacity'] },
+  { id: 'effect', title: 'Effect and focus', groups: ['blur', 'opacity', 'focus'] },
 ];
 
 const placed = new Set(sections.flatMap(({ groups }) => groups));

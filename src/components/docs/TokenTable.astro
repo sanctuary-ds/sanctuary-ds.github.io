@@ -29,6 +29,8 @@ const flavorName = (id: string) => {
   if (!flavor) throw new Error(`The token files list the flavor "${id}", which the core palette does not have.`);
   return flavor.name;
 };
+// A shared token in a per-flavor table (selection beside the accent) shows its
+// one value in every column.
 const byFlavor = tokens.some((token) => token.byFlavor);
 const swatchOf = (token: Token, flavor?: string) => (typeof token.swatch === 'string' ? token.swatch : flavor ? token.swatch?.[flavor] : undefined);
 ---
@@ -54,7 +56,7 @@ const swatchOf = (token: Token, flavor?: string) => (typeof token.swatch === 'st
               return (
                 <td>
                   {swatch && <span class="swatch" style={`background: ${swatch}`} aria-hidden="true" />}
-                  <code>{flavor ? token.byFlavor![flavor] : token.value}</code>
+                  <code>{flavor ? (token.byFlavor?.[flavor] ?? token.value) : token.value}</code>
                 </td>
               );
             })}
@@ -82,7 +84,7 @@ const swatchOf = (token: Token, flavor?: string) => (typeof token.swatch === 'st
     height: 0.875rem;
     margin-right: var(--san-space-2);
     vertical-align: -0.125rem;
-    border: var(--san-border-width-hairline) solid var(--san-lead);
+    border: var(--san-border-width-sm) solid var(--san-border);
     rotate: 45deg;
     scale: 0.8;
   }
